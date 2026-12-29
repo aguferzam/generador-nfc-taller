@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantenimiento - Sánchez Barranco Autos S.L.</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background-color: #222;
+      margin: 0;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    /* Tarjeta estilo etiqueta roja */
+    .tarjeta-nfc {
+      background-color: #ef332b;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      color: white;
+    }
+    .taller-nombre {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      color: #ffeaea;
+    }
+    .cabecera-blanca {
+      background-color: white;
+      color: #ef332b;
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+    .subtitulo-revision {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: bold;
+      margin: 8px 0 12px 0;
+      letter-spacing: 1px;
+    }
+    /* Bloque blanco superior (Marca, Modelo, Matrícula) */
+    .caja-vehiculo {
+      background-color: white;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .fila-vehiculo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .fila-vehiculo:last-child {
+      margin-bottom: 0;
+    }
+    .fila-vehiculo label {
+      color: #ef332b;
+      font-weight: bold;
+      font-size: 1.05rem;
+      width: 90px;
+      flex-shrink: 0;
+    }
+    .fila-vehiculo input {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px dashed #ef332b;
+      font-size: 1rem;
+      color: #222;
+      font-weight: bold;
+      padding: 4px;
+      outline: none;
+      background: transparent;
+    }
+    /* Filas normales con cajas blancas */
+    .fila-dato {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .fila-dato label {
+      width: 115px;
+      flex-shrink: 0;
+      font-weight: bold;
+      font-size: 0.95rem;
+      line-height: 1.1;
+    }
+    .fila-dato input {
+      width: 100%;
+      background-color: white;
+      border: none;
+      border-radius: 6px;
+      height: 30px;
+      padding: 0 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #222;
+      outline: none;
+    }
+    .label-grande {
+      font-size: 1.2rem !important;
+    }
+    /* Fecha dividida con barras */
+    .fecha-grupo {
+      display: flex;
+      align-items: center;
+      background-color: white;
+      border-radius: 6px;
+      width: 100%;
+      height: 32px;
+      padding: 0 5px;
+    }
+    .fecha-grupo input {
+      text-align: center;
+      height: 28px;
+      padding: 0;
+    }
+    .fecha-grupo span {
+      color: #222;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    /* Doble caja (Frenos y Presión Neumáticos) */
+    .doble-grupo {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+    .sub-columna {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sub-columna span {
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+    /* Zona de botones fuera de la tarjeta */
+    .controles-nfc {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-generar {
+      background-color: #ffffff;
+      color: #ef332b;
+    }
+    .btn-grabar {
+      background-color: #28a745;
+      color: white;
+    }
+    .btn-copiar {
+      background-color: #444;
+      color: white;
+    }
+    #vista-previa {
+      background-color: #111;
+      color: #00ff88;
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding: 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      display: none;
+      border: 1px solid #333;
+    }
+    #mensaje-estado {
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formMantenimiento" class="tarjeta-nfc">
+    <div class="taller-nombre">Sánchez Barranco Autos S.L.</div>
+    <div class="cabecera-blanca">MANTENIMIENTO</div>
+    <div class="subtitulo-revision">REVISIÓN</div>
+
+    <div class="caja-vehiculo">
+      <div class="fila-vehiculo">
+        <label for="marca">Marca:</label>
+        <input type="text" id="marca" placeholder="Ej: Seat">
+      </div>
+      <div class="fila-vehiculo">
+        <label for="modelo">Modelo:</label>
+        <input type="text" id="modelo" placeholder="Ej: León">
+      </div>
+      <div class="fila-vehiculo">
+        <label for="matricula">Matrícula:</label>
+        <input type="text" id="matricula" placeholder="Ej: 1234 ABC" style="text-transform: uppercase;">
+      </div>
+    </div>
+
+    <div class="fila-dato">
+      <label class="label-grande">FECHA</label>
+      <div class="fecha-grupo">
+        <input type="number" id="dia" placeholder="DD" min="1" max="31">
+        <span>/</span>
+        <input type="number" id="mes" placeholder="MM" min="1" max="12">
+        <span>/</span>
+        <input type="number" id="anio" placeholder="AAAA" min="2020" max="2050">
+      </div>
+    </div>
+
+    <div class="fila-dato">
+      <label for="km" class="label-grande">KM</label>
+      <input type="number" id="km" placeholder="Ej: 125000">
+    </div>
+
+    <div class="fila-dato">
+      <label for="aceite">Tipo Aceite</label>
+      <input type="text" id="aceite" placeholder="Ej: 5W30">
+    </div>
+
+    <div class="fila-dato">
+      <label for="fAceite">Filtro Aceite</label>
+      <input type="text" id="fAceite">
+    </div>
+
+    <div class="fila-dato">
+      <label for="fAire">Filtro Aire</label>
+      <input type="text" id="fAire">
+    </div>
+
+    <div class="fila-dato">
+      <label for="fHabit">Filtro Habit.</label>
+      <input type="text" id="fHabit">
+    </div>
+
+    <div class="fila-dato">
+      <label for="fComb">Filtro Comb.</label>
+      <input type="text" id="fComb">
+    </div>
+
+    <div class="fila-dato">
+      <label for="correa">Correa</label>
+      <input type="text" id="correa">
+    </div>
+
+    <div class="fila-dato">
+      <label for="otros">Otros</label>
+      <input type="text" id="otros">
+    </div>
+
+    <div class="fila-dato" style="align-items: flex-start;">
+      <label style="margin-top: 6px;">Frenos</label>
+      <div class="doble-grupo">
+        <div class="sub-columna">
+          <input type="text" id="frenosDel">
+          <span>Del.</span>
+        </div>
+        <div class="sub-columna">
+          <input type="text" id="frenosTras">
+          <span>Tras.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fila-dato" style="align-items: flex-start;">
+      <label style="margin-top: 2px;">Pres.<br>Neum.</label>
+      <div class="doble-grupo">
+        <div class="sub-columna">
+          <input type="text" id="neumDel" placeholder="Bar">
+          <span>Del.</span>
+        </div>
+        <div class="sub-columna">
+          <input type="text" id="neumTras" placeholder="Bar">
+          <span>Tras.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fila-dato">
+      <label for="notas">Notas</label>
+      <input type="text" id="notas">
+    </div>
+
+    <div class="fila-dato" style="margin-bottom: 0;">
+      <label for="proxKm" style="font-size: 0.85rem;">PRÓXIMO<br>CONTROL A KM</label>
+      <input type="number" id="proxKm" placeholder="Ej: 140000">
+    </div>
+  </form>
+
+  <div class="controles-nfc">
+    <button type="button" id="btnGenerar" class="btn-generar">1. Preparar Datos para NFC</button>
+    <div id="vista-previa"></div>
+    <button type="button" id="btnGrabar" class="btn-grabar" style="display:none;">2. Grabar en Etiqueta NFC</button>
+    <button type="button" id="btnCopiar" class="btn-copiar" style="display:none;">Copiar Texto (NFC Tools)</button>
+    <div id="mensaje-estado"></div>
+  </div>
+
+  <script>
+    const btnGenerar = document.getElementById('btnGenerar');
+    const btnGrabar = document.getElementById('btnGrabar');
+    const btnCopiar = document.getElementById('btnCopiar');
+    const vistaPrevia = document.getElementById('vista-previa');
+    const estado = document.getElementById('mensaje-estado');
+    let textoNFC = '';
+
+    btnGenerar.addEventListener('click', () => {
+      const val = (id) => document.getElementById(id).value.trim();
+      
+      const fecha = (val('dia') || val('mes') || val('anio')) 
+        ? `${val('dia')}/${val('mes')}/${val('anio')}` 
+        : '';
+
+      // Construimos el texto limpio omitiendo campos vacíos para ahorrar memoria en el chip NFC
+      let lineas = ['SANCHEZ BARRANCO AUTOS S.L. - REVISION'];
+      if (val('marca') || val('modelo')) lineas.push(`Vehiculo: ${val('marca')} ${val('modelo')}`.trim());
+      if (val('matricula')) lineas.push(`Matricula: ${val('matricula').toUpperCase()}`);
+      if (fecha) lineas.push(`Fecha: ${fecha}`);
+      if (val('km')) lineas.push(`KM: ${val('km')}`);
+      if (val('aceite')) lineas.push(`Aceite: ${val('aceite')}`);
+      if (val('fAceite')) lineas.push(`F.Aceite: ${val('fAceite')}`);
+      if (val('fAire')) lineas.push(`F.Aire: ${val('fAire')}`);
+      if (val('fHabit')) lineas.push(`F.Habit: ${val('fHabit')}`);
+      if (val('fComb')) lineas.push(`F.Comb: ${val('fComb')}`);
+      if (val('correa')) lineas.push(`Correa: ${val('correa')}`);
+      if (val('otros')) lineas.push(`Otros: ${val('otros')}`);

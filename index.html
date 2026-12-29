@@ -32,8 +32,9 @@
     .btn-generar { background-color: #ffffff; color: #ef332b; }
     .btn-grabar { background-color: #28a745; color: white; }
     .btn-copiar { background-color: #444; color: white; }
+    .btn-borrar { background-color: #b02a37; color: white; margin-top: 6px; }
     #vista-previa { background-color: #111; color: #00ff88; font-family: monospace; font-size: 0.85rem; padding: 12px; border-radius: 8px; white-space: pre-wrap; display: none; border: 1px solid #333; }
-    #mensaje-estado { color: white; text-align: center; font-weight: bold; font-size: 0.95rem; }
+    #mensaje-estado { color: white; text-align: center; font-weight: bold; font-size: 0.95rem; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -92,6 +93,7 @@
     <div id="vista-previa"></div>
     <button type="button" id="btnGrabar" class="btn-grabar" style="display:none;">2. Grabar en Etiqueta NFC</button>
     <button type="button" id="btnCopiar" class="btn-copiar" style="display:none;">Copiar Texto (NFC Tools)</button>
+    <button type="button" id="btnBorrar" class="btn-borrar">Borrar Etiqueta NFC</button>
     <div id="mensaje-estado"></div>
   </div>
 
@@ -99,6 +101,7 @@
     const btnGenerar = document.getElementById('btnGenerar');
     const btnGrabar = document.getElementById('btnGrabar');
     const btnCopiar = document.getElementById('btnCopiar');
+    const btnBorrar = document.getElementById('btnBorrar');
     const vistaPrevia = document.getElementById('vista-previa');
     const estado = document.getElementById('mensaje-estado');
     let textoNFC = '';
@@ -156,6 +159,5 @@
       estado.style.color = '#00ff88';
       estado.textContent = 'Texto copiado. Listo para pegar en NFC Tools.';
     });
-  </script>
-</body>
-</html>
+
+    btnBorrar.addEventListener('click', async () => {

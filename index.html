@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mantenimiento - Sánchez Barranco Autos S.L.</title>
   <style>
@@ -209,37 +210,37 @@
     <div class="caja-vehiculo">
       <div class="fila-vehiculo">
         <label for="marca">Marca:</label>
-        <input type="text" id="marca" placeholder="Ej: Seat">
+        <input type="text" id="marca">
       </div>
       <div class="fila-vehiculo">
         <label for="modelo">Modelo:</label>
-        <input type="text" id="modelo" placeholder="Ej: León">
+        <input type="text" id="modelo">
       </div>
       <div class="fila-vehiculo">
         <label for="matricula">Matrícula:</label>
-        <input type="text" id="matricula" placeholder="Ej: 1234 ABC" style="text-transform: uppercase;">
+        <input type="text" id="matricula" style="text-transform: uppercase;">
       </div>
     </div>
 
     <div class="fila-dato">
       <label class="label-grande">FECHA</label>
       <div class="fecha-grupo">
-        <input type="number" id="dia" placeholder="DD" min="1" max="31">
+        <input type="number" id="dia" min="1" max="31">
         <span>/</span>
-        <input type="number" id="mes" placeholder="MM" min="1" max="12">
+        <input type="number" id="mes" min="1" max="12">
         <span>/</span>
-        <input type="number" id="anio" placeholder="AAAA" min="2020" max="2050">
+        <input type="number" id="anio" min="2020" max="2050">
       </div>
     </div>
 
     <div class="fila-dato">
       <label for="km" class="label-grande">KM</label>
-      <input type="number" id="km" placeholder="Ej: 125000">
+      <input type="number" id="km">
     </div>
 
     <div class="fila-dato">
       <label for="aceite">Tipo Aceite</label>
-      <input type="text" id="aceite" placeholder="Ej: 5W30">
+      <input type="text" id="aceite">
     </div>
 
     <div class="fila-dato">
@@ -290,11 +291,11 @@
       <label style="margin-top: 2px;">Pres.<br>Neum.</label>
       <div class="doble-grupo">
         <div class="sub-columna">
-          <input type="text" id="neumDel" placeholder="Bar">
+          <input type="text" id="neumDel">
           <span>Del.</span>
         </div>
         <div class="sub-columna">
-          <input type="text" id="neumTras" placeholder="Bar">
+          <input type="text" id="neumTras">
           <span>Tras.</span>
         </div>
       </div>
@@ -307,7 +308,7 @@
 
     <div class="fila-dato" style="margin-bottom: 0;">
       <label for="proxKm" style="font-size: 0.85rem;">PRÓXIMO<br>CONTROL A KM</label>
-      <input type="number" id="proxKm" placeholder="Ej: 140000">
+      <input type="number" id="proxKm">
     </div>
   </form>
 
@@ -334,7 +335,6 @@
         ? `${val('dia')}/${val('mes')}/${val('anio')}` 
         : '';
 
-      // Construimos el texto limpio omitiendo campos vacíos para ahorrar memoria en el chip NFC
       let lineas = ['SANCHEZ BARRANCO AUTOS S.L. - REVISION'];
       if (val('marca') || val('modelo')) lineas.push(`Vehiculo: ${val('marca')} ${val('modelo')}`.trim());
       if (val('matricula')) lineas.push(`Matricula: ${val('matricula').toUpperCase()}`);
@@ -347,3 +347,6 @@
       if (val('fComb')) lineas.push(`F.Comb: ${val('fComb')}`);
       if (val('correa')) lineas.push(`Correa: ${val('correa')}`);
       if (val('otros')) lineas.push(`Otros: ${val('otros')}`);
+      if (val('frenosDel') || val('frenosTras')) lineas.push(`Frenos Del/Tras: ${val('frenosDel') || '-'} / ${val('frenosTras') || '-'}`);
+      if (val('neumDel') || val('neumTras')) lineas.push(`Neum. Del/Tras: ${val('neumDel') || '-'} / ${val('neumTras') || '-'}`);
+      if (val('notas')) lineas.push(`Notas: ${val('notas')}`);
